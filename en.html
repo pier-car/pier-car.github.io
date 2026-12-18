@@ -2,166 +2,37 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pierpaolo Careddu · Physicist, data analysis and computer vision</title>
 <meta name="description" content="Pierpaolo Careddu, physicist in complex systems (Politecnico di Torino). Data analysis, time series, computer vision and algorithm optimization. Projects and background.">
-<meta name="theme-color" content="#f2efe7">
+<meta name="theme-color" content="#f7f6f1">
 <meta property="og:title" content="Pierpaolo Careddu">
 <meta property="og:description" content="Physicist in complex systems. Data analysis, time series and computer vision.">
 <meta property="og:type" content="website">
 <link rel="alternate" hreflang="it" href="index.html">
 <link rel="alternate" hreflang="en" href="en.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314171c'/%3E%3Cpath d='M8 44 L20 30 L30 38 L42 18 L56 26' fill='none' stroke='%23e5421b' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f2efe7; --panel:#ebe7db; --ink:#14171c; --mute:#686c74;
-  --line:rgba(20,23,28,.16); --acc:#e5421b;
-  --sans:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --pad:clamp(1.25rem,5vw,3.5rem);
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#101215;--panel:#171a1e;--ink:#ece9e1;--mute:#9a9ea6;--line:rgba(236,233,225,.18);--acc:#ff6a3d;color-scheme:dark}
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:.18em;text-decoration-thickness:1.5px}
-a:hover{color:var(--acc)}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
-.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
-
-/* barra in alto */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;justify-content:space-between;align-items:center;height:3.4rem}
-.mark{font-family:var(--mono);font-weight:500;font-size:.9rem;letter-spacing:.08em;text-decoration:none}
-.mark i{font-style:normal;color:var(--acc)}
-.top nav{display:flex;gap:1.6rem}
-.top nav a{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--mute)}
-.top nav a:hover{color:var(--ink)}
-
-/* hero */
-.hero{padding:clamp(2.5rem,8vw,6rem) 0 clamp(2.5rem,6vw,4.5rem)}
-h1{font-weight:700;font-size:clamp(3.1rem,12.4vw,10rem);line-height:.9;letter-spacing:-.045em;font-variation-settings:"opsz" 96;margin:1.2rem 0 0}
-h1 span{display:block}
-h1 span+span{padding-left:clamp(0rem,6vw,5rem)}
-.trace{display:block;width:min(620px,86%);height:auto;margin:1rem 0 0 0;overflow:visible}
-.trace .raw{fill:none;stroke:var(--mute);stroke-width:1.2;opacity:.55;stroke-linejoin:round}
-.trace .est{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s .3s cubic-bezier(.5,0,.2,1) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.lead{max-width:36rem;margin-top:1.6rem;font-size:clamp(1.12rem,2.2vw,1.35rem);line-height:1.5}
-.lead b{font-weight:600}
-.lead2{max-width:40rem;margin-top:1.1rem;color:var(--mute);font-size:1.05rem;line-height:1.55}
-.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:0;margin-top:2rem;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
-.glance>div{padding:.9rem 1.2rem .9rem 0}
-.glance dt{font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--acc);margin-bottom:.25rem}
-.glance dd{font-size:.97rem;line-height:1.4}
-@media (min-width:900px){.glance>div{padding-left:1.2rem;border-left:1px solid var(--line)}.glance>div:first-child{padding-left:0;border-left:0}}
-
-/* strumento */
-.scope{margin-top:clamp(2rem,5vw,3.5rem)}
-.screen{position:relative;height:clamp(260px,40vw,420px);border:1px solid var(--ink);background-color:var(--panel);
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:32px 32px;background-position:-1px -1px;overflow:hidden;cursor:crosshair}
-.screen canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;display:block}
-.screen .tag{position:absolute;top:.6rem;left:.8rem;pointer-events:none}
-.screen .legend{position:absolute;top:.6rem;right:.8rem;display:flex;gap:1rem;pointer-events:none}
-.legend span::before{content:"";display:inline-block;vertical-align:middle;margin-right:.4rem}
-.legend .m::before{width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.6}
-.legend .e::before{width:16px;height:3px;background:var(--acc);border-radius:2px}
-.readout{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 2rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
-.readout label{display:flex;align-items:center;gap:.8rem}
-.readout input[type=range]{width:9rem;accent-color:var(--acc)}
-.readout output,.readout .val{font-family:var(--mono);font-size:.85rem;color:var(--ink);font-variant-numeric:tabular-nums}
-.readout .val b{font-weight:500;color:var(--acc)}
-.scope figcaption{margin-top:.9rem;max-width:40rem;color:var(--mute);font-size:.95rem}
-
-/* sezioni */
-section.s{padding:clamp(3rem,8vw,6rem) 0;border-top:1px solid var(--ink)}
-.s-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:clamp(1.5rem,4vw,3rem)}
-h2{font-weight:700;font-size:clamp(2rem,5.5vw,3.6rem);letter-spacing:-.035em;line-height:1}
-
-/* lavori */
-.work{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.4rem 1rem;padding:clamp(1.6rem,3vw,2.4rem) 0;border-top:1px solid var(--line)}
-.work:first-of-type{border-top:0}
-.work .num{font-family:var(--mono);font-size:.85rem;color:var(--acc);padding-top:.55rem}
-.work h3{font-weight:650;font-size:clamp(1.5rem,3.4vw,2.2rem);letter-spacing:-.025em;line-height:1.1}
-.work .org{margin:.45rem 0 .9rem}
-.work p.d{max-width:38rem}
-.spec{grid-column:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9.5rem,100%),1fr));gap:.9rem 1.5rem;margin-top:1.1rem;padding-top:.9rem;border-top:1px dashed var(--line);max-width:44rem}
-.spec dt{font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
-.spec dd{font-size:.95rem}
-.work:hover h3{color:var(--acc)}
-.work h3{transition:color .2s}
-@media (min-width:860px){
-  .work{grid-template-columns:4rem minmax(0,1.5fr) minmax(0,1fr);gap:0 2rem}
-  .spec{grid-column:3;grid-template-columns:1fr;margin:0;padding:.3rem 0 0 1.4rem;border-top:0;border-left:1px dashed var(--line);align-self:start}
-}
-.more{margin-top:clamp(2rem,4vw,3rem);border-top:1px solid var(--ink);padding-top:1rem}
-.more ul{list-style:none;margin-top:.6rem}
-.more li{display:grid;grid-template-columns:1fr;gap:.2rem 2rem;padding:1rem 0;border-bottom:1px solid var(--line)}
-.more li b{font-weight:650;font-size:1.15rem;letter-spacing:-.01em}
-.more li span{color:var(--mute);font-size:.98rem}
-@media (min-width:860px){.more li{grid-template-columns:14rem 1fr auto;align-items:baseline}}
-
-/* percorso */
-.rows{list-style:none}
-.rows li{display:grid;grid-template-columns:1fr;gap:.15rem 2rem;padding:1.2rem 0;border-top:1px solid var(--line)}
-.rows li:first-child{border-top:0}
-.rows .when{font-family:var(--mono);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);padding-top:.25rem}
-.rows b{font-weight:650;font-size:1.2rem;letter-spacing:-.01em}
-.rows p{color:var(--mute);font-size:.98rem;max-width:38rem}
-@media (min-width:860px){.rows li{grid-template-columns:12rem 1fr}.rows .when{grid-row:span 2}}
-.skills{display:grid;gap:1.6rem 3rem;margin-top:clamp(2.5rem,5vw,4rem);padding-top:1.6rem;border-top:1px solid var(--ink)}
-@media (min-width:860px){.skills{grid-template-columns:1fr 1fr}}
-.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
-.chips span{font-family:var(--mono);font-size:.8rem;padding:.3rem .65rem;border:1px solid var(--ink);border-radius:999px;background:transparent}
-.chips.soft span{border-color:var(--line);color:var(--mute)}
-
-/* contatti */
-#contatti{background:var(--ink);color:var(--bg);border-top:0}
-#contatti .mono{color:color-mix(in srgb,var(--bg) 60%,transparent)}
-#contatti h2{font-size:clamp(2.6rem,9vw,7rem);line-height:.95;letter-spacing:-.045em}
-#contatti h2 em{font-style:normal;color:var(--acc)}
-#contatti p.t{max-width:32rem;margin-top:1.4rem;font-size:1.15rem;color:color-mix(in srgb,var(--bg) 82%,transparent)}
-.links{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
-.links a{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.3rem;border:1px solid var(--bg);border-radius:999px;text-decoration:none;font-weight:550;transition:background .2s,color .2s,border-color .2s}
-.links a:hover{background:var(--acc);border-color:var(--acc);color:#fff}
-.links a[hidden]{display:none}
-footer{background:var(--ink);color:var(--bg);padding:1.4rem 0 2rem;border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
-footer .mono{color:color-mix(in srgb,var(--bg) 55%,transparent)}
-
-/* comparsa allo scroll */
-.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
-.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .js .rv{opacity:1;transform:none;transition:none}
-  .trace .est{animation:none;stroke-dashoffset:0}
-}
-@media (max-width:560px){
-  .top nav{gap:1rem}
-  .screen .legend{top:auto;bottom:.6rem}
-  .readout input[type=range]{width:7rem}
-}
-</style>
+<link rel="canonical" href="https://pier-car.github.io/en.html">
+<meta property="og:url" content="https://pier-car.github.io/en.html">
+<meta property="og:image" content="https://pier-car.github.io/portfolio-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pierpaolo Careddu · Physics, Data Analysis, Computer Vision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="portfolio.css">
+<script defer src="portfolio-analytics.js"></script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="Top of page">P<i>/</i>C</a>
+    <a class="mark" href="#top" aria-label="Top of page"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#162838" rx="8"/><path d="M5 25H11L16 11 22 32 28 17 31 22H37" stroke="#ff7545" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><span>P<i>/</i>C</span></a>
     <nav aria-label="Sections">
       <a href="#lavori">Work</a>
       <a href="#percorso">Background</a>
       <a href="#contatti">Contact</a>
-      <a href="index.html" hreflang="it" lang="it">IT</a>
+      <a data-action="language" href="index.html" hreflang="it" lang="it">IT</a>
     </nav>
   </div>
 </header>
@@ -170,51 +41,48 @@ footer .mono{color:color-mix(in srgb,var(--bg) 55%,transparent)}
 
 <section class="hero">
   <div class="wrap">
-    <p class="mono">Physicist · Data analysis · Computer vision</p>
-    <h1><span>Pierpaolo</span><span>Careddu</span></h1>
-    <svg class="trace" viewBox="0 0 600 44" aria-hidden="true" focusable="false">
-      <path class="raw" id="rawPath" d=""/>
-      <path class="est" id="estPath" d="" pathLength="1"/>
-    </svg>
-    <p class="lead">I graduated in Complex Systems Physics because I like challenges, not trivial things. I have a particular fondness and interest in solving problems, and what matters most to me is finding a solution that really works, quickly and without overcomplicating it. I am curious about fields I don't know yet, where I can study, see how things work and learn on the job.</p>
-    <p class="lead2">At Pirelli, in the R&amp;D compound lab, I worked on process optimization, introducing organized tracking and the digitalization of processes and data. My main project was a measurement system built with Python and OpenCV, replacing the previous method, which was imprecise and depended on human error. It is faster and costs far less than industrial equipment. I led it myself, from choosing and buying the components to putting it into use.</p>
-
-    <dl class="glance">
-      <div><dt>Education</dt><dd>MSc in Complex Systems Physics, Politecnico di Torino</dd></div>
-      <div><dt>Experience</dt><dd>Six months in R&amp;D at Pirelli, where I led a measurement system from buying the components to putting it into use</dd></div>
-      <div><dt>Tools</dt><dd>Python, SQL, OpenCV, time series, Kalman filters</dd></div>
-      <div><dt>Looking for</dt><dd>Data analyst, data scientist, algorithm optimization, computer vision</dd></div>
-    </dl>
-
-    <figure class="scope rv">
-      <div class="screen" id="screen">
-        <canvas id="scope" aria-hidden="true"></canvas>
-        <span class="tag mono">Test bench</span>
-        <span class="legend mono"><span class="m">Measurements</span><span class="e">Estimate</span></span>
+    <div class="intro">
+      <p class="mono">Physics · Data · Computer vision</p>
+      <h1><span>Pierpaolo</span><span>Careddu<i aria-hidden="true">.</i></span></h1>
+      <p class="lead">I’m a physicist specialising in complex systems. I build tools to analyse images and time series.</p>
+      <p class="lead2">At Pirelli, I built a computer vision system to measure rubber strips. I took the project from choosing the hardware to putting it into use in the lab.</p>
+      <div class="buttons">
+        <a class="primary" data-action="projects" href="#lavori">View projects <span aria-hidden="true">↓</span></a>
+        <a class="secondary" data-action="linkedin" href="https://www.linkedin.com/in/pierpaolo-careddu" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="readout">
-        <label class="mono" for="noise">Sensor noise
-          <input id="noise" type="range" min="2" max="40" value="14" step="1">
-          <output id="noiseVal" for="noise">14 px</output>
-        </label>
-        <span class="val">measurement error <b id="errM">–</b> px</span>
-        <span class="val">estimate error <b id="errE">–</b> px</span>
+    </div>
+    <figure class="scope">
+      <div class="instrument">
+        <div class="bar"><span class="mono">Kalman filter</span>
+          <button type="button" id="pause" data-action="demo" aria-pressed="false">Pause</button>
+        </div>
+        <div class="screen" id="screen">
+          <canvas id="scope" aria-hidden="true"></canvas>
+          <span class="legend mono"><span class="m">Measurements</span><span class="e">Estimate</span></span>
+        </div>
+        <div class="readout">
+          <label class="mono" for="noise">Noise σ
+            <input id="noise" type="range" min="2" max="40" value="14" step="1">
+            <output id="noiseVal" for="noise">14 px</output>
+          </label>
+          <span class="val"><span>Raw error</span><b id="errM">–</b> px</span>
+          <span class="val"><span>Filter error</span><b id="errE">–</b> px</span>
+        </div>
       </div>
-      <figcaption>Move your cursor (or finger) over the box. The dots are noisy measurements, the red line is the estimate of a Kalman filter. Raise the noise and see how well it holds up.</figcaption>
+      <figcaption>Move your pointer or finger over the plot and adjust the noise. The orange line estimates the trajectory from noisy samples. Both errors use simulated data.</figcaption>
     </figure>
   </div>
 </section>
-
 <section class="s" id="lavori">
   <div class="wrap">
-    <div class="s-head rv"><h2>Selected work</h2><span class="mono">Projects and tools</span></div>
+    <div class="s-head"><h2>Selected work</h2><span class="mono">Research, industry and software</span></div>
 
-    <article class="work rv">
-      <div class="num">01</div>
+    <article class="work" id="computer-vision" data-project="computer-vision">
+      <div class="num" aria-hidden="true">01<svg viewBox="0 0 176 106" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M35 33l-20 41" opacity=".22"/><path d="M41 33l-20 41" opacity=".22"/><path d="M47 33l-20 41" opacity=".22"/><path d="M53 33l-20 41" opacity=".22"/><path d="M59 33l-20 41" opacity=".22"/><path d="M65 33l-20 41" opacity=".22"/><path d="M71 33l-20 41" opacity=".22"/><path d="M77 33l-20 41" opacity=".22"/><path d="M83 33l-20 41" opacity=".22"/><path d="M89 33l-20 41" opacity=".22"/><path d="M95 33l-20 41" opacity=".22"/><path d="M101 33l-20 41" opacity=".22"/><path d="M107 33l-20 41" opacity=".22"/><path d="M113 33l-20 41" opacity=".22"/><path d="M119 33l-20 41" opacity=".22"/><path d="M125 33l-20 41" opacity=".22"/><path d="M131 33l-20 41" opacity=".22"/><path d="M137 33l-20 41" opacity=".22"/><path d="M143 33l-20 41" opacity=".22"/><path d="M149 33l-20 41" opacity=".22"/><path d="M155 33l-20 41" opacity=".22"/><path d="M161 33l-20 41" opacity=".22"/><path d="M8 32H168M8 74H168M21 21H8V8M154 8H168V21M8 86V98H21M154 98H168V86"/><path d="M88 13V95" stroke="var(--fire)" stroke-width="2"/><path d="M82 39l6-7 6 7m-12 28 6 7 6-7" stroke-width="2" stroke="var(--fire)"/></svg></div>
       <div>
-        <h3>Measuring rubber with computer vision</h3>
+        <h3>Optical measurements in the lab</h3>
         <p class="mono org">Pirelli · R&amp;D internship · Settimo Torinese</p>
-        <p class="d">In the compound lab I replaced the old method for measuring rubber strips, imprecise and tied to human error, with a computer vision system (Python, OpenCV) with sub-pixel precision. It is faster and far cheaper than industrial equipment. I followed it from choosing and buying the components to putting it into use. The measurements flow into an SQL pipeline and a real-time dashboard. I also automated the Excel files used for data collection and planning.</p>
+        <p class="d">Manual measurements of rubber strips varied by operator. I built a Python and OpenCV system for subpixel edge detection that feeds a SQL pipeline and a live dashboard. I also automated the Excel workbooks used for data collection and planning.</p>
       </div>
       <dl class="spec">
         <div><dt>Stack</dt><dd>Python, OpenCV, SQL</dd></div>
@@ -223,8 +91,8 @@ footer .mono{color:color-mix(in srgb,var(--bg) 55%,transparent)}
       </dl>
     </article>
 
-    <article class="work rv">
-      <div class="num">02</div>
+    <article class="work" id="aegis-link" data-project="aegis-link">
+      <div class="num" aria-hidden="true">02<svg viewBox="0 0 176 106" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M7 86L55 52 100 70 166 10" opacity=".43" stroke-dasharray="4 4"/><path d="M6 80Q34 42 78 54T155 25" stroke="var(--fire)" stroke-width="2.3"/><circle cx="10" cy="82" r="2" fill="currentColor" stroke="none"/><circle cx="24" cy="56" r="2" fill="currentColor" stroke="none"/><circle cx="34" cy="63" r="2" fill="currentColor" stroke="none"/><circle cx="48" cy="42" r="2" fill="currentColor" stroke="none"/><circle cx="57" cy="58" r="2" fill="currentColor" stroke="none"/><circle cx="72" cy="45" r="2" fill="currentColor" stroke="none"/><circle cx="86" cy="64" r="2" fill="currentColor" stroke="none"/><circle cx="98" cy="52" r="2" fill="currentColor" stroke="none"/><circle cx="112" cy="65" r="2" fill="currentColor" stroke="none"/><circle cx="120" cy="43" r="2" fill="currentColor" stroke="none"/><circle cx="134" cy="57" r="2" fill="currentColor" stroke="none"/><circle cx="144" cy="29" r="2" fill="currentColor" stroke="none"/><circle cx="155" cy="25" r="2" fill="currentColor" stroke="none"/><circle cx="155" cy="25" r="13"/><path d="M155 4v13m0 16v13M134 25h13m16 0h12"/></svg></div>
       <div>
         <h3>AEGIS-LINK</h3>
         <p class="mono org">Personal project · open source</p>
@@ -237,8 +105,8 @@ footer .mono{color:color-mix(in srgb,var(--bg) 55%,transparent)}
       </dl>
     </article>
 
-    <article class="work rv">
-      <div class="num">03</div>
+    <article class="work" id="air-quality" data-project="air-quality">
+      <div class="num" aria-hidden="true">03<svg viewBox="0 0 176 106" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path opacity=".4" d="M2 32H174M2 59H174M2 87H174" stroke-dasharray="3 4"/><polyline points="3,20.3 5,18.9 7,17.8 9,21.4 11,11.4 13,15.8 15,8.6 17,8.5 19,12.7 21,8.3 23,19.3 25,16.4 27,21.9 29,24.6 31,18.7 33,24.2 35,14.1 37,15.9 39,13.5 41,9.4 43,17.6 45,12.7 47,22.1 49,22.8 51,23.2 53,29.3 55,20.7 57,25.3 59,18.1 61,15.7 63,18.3 65,11.7 67,21.2 69,18.4 71,24.1 73,29.2 75,25.0 77,32.5 79,23.9 81,25.3 83,22.5 85,16.0 87,22.3 89,15.6 91,23.6 93,25.1 95,25.9 97,34.5 99,27.9 101,34.0 103,28.1 105,24.8 107,26.6 109,17.6 111,24.9 113,21.0 115,25.4 117,31.7 119,28.6 121,38.3 123,32.1 125,34.2 127,32.6 129,24.8 131,29.6 133,21.0 135,26.5 137,27.4 139,27.4 141,37.3 143,32.4 145,40.4 147,37.0 149,34.0 151,36.4 153,26.1 155,31.3 157,25.8 159,27.7 161,33.7 163,30.4 165,41.4 167,37.6 169,41.3 171,41.9 173,34.4"/><polyline points="3,46.3 5,46.6 7,46.9 9,47.1 11,47.4 13,47.6 15,47.9 17,48.2 19,48.4 21,48.7 23,48.9 25,49.2 27,49.5 29,49.7 31,50.0 33,50.2 35,50.5 37,50.8 39,51.0 41,51.3 43,51.5 45,51.8 47,52.1 49,52.3 51,52.6 53,52.8 55,53.1 57,53.4 59,53.6 61,53.9 63,54.1 65,54.4 67,54.7 69,54.9 71,55.2 73,55.4 75,55.7 77,56.0 79,56.2 81,56.5 83,56.7 85,57.0 87,57.3 89,57.5 91,57.8 93,58.0 95,58.3 97,58.6 99,58.8 101,59.1 103,59.3 105,59.6 107,59.9 109,60.1 111,60.4 113,60.6 115,60.9 117,61.2 119,61.4 121,61.7 123,61.9 125,62.2 127,62.5 129,62.7 131,63.0 133,63.2 135,63.5 137,63.8 139,64.0 141,64.3 143,64.5 145,64.8 147,65.1 149,65.3 151,65.6 153,65.8 155,66.1 157,66.4 159,66.6 161,66.9 163,67.1 165,67.4 167,67.7 169,67.9 171,68.2 173,68.4" stroke="var(--fire)" stroke-width="2.3"/><polyline points="3,93.1 5,94.8 7,94.6 9,92.6 11,89.2 13,85.5 15,82.5 17,81.1 19,81.6 21,84.0 23,87.5 25,91.2 27,93.9 29,95.0 31,94.1 33,91.4 35,87.8 37,84.3 39,81.7 41,81.0 43,82.3 45,85.2 47,88.9 49,92.3 51,94.5 53,94.9 55,93.3 57,90.2 59,86.5 61,83.2 63,81.3 65,81.3 67,83.2 69,86.5 71,90.2 73,93.3 75,94.9 77,94.5 79,92.3 81,88.8 83,85.2 85,82.3 87,81.0 89,81.8 91,84.3 93,87.8 95,91.5 97,94.1 99,95.0 101,93.9 103,91.1 105,87.5 107,84.0 109,81.6 111,81.1 113,82.5 115,85.5 117,89.2 119,92.6 121,94.7 123,94.8 125,93.1 127,89.9 129,86.1 131,82.9 133,81.2 135,81.4 137,83.4 139,86.8 141,90.5 143,93.5 145,94.9 147,94.4 149,92.0 151,88.5 153,84.8 155,82.1 157,81.0 159,81.9 161,84.6 163,88.2 165,91.8 167,94.3 169,95.0 171,93.7 173,90.8"/></svg></div>
       <div>
         <h3>Twenty-two years of air quality</h3>
         <p class="mono org">Master's thesis · Politecnico di Torino</p>
@@ -251,8 +119,8 @@ footer .mono{color:color-mix(in srgb,var(--bg) 55%,transparent)}
       </dl>
     </article>
 
-    <article class="work rv">
-      <div class="num">04</div>
+    <article class="work" id="endurance-rag" data-project="endurance-rag">
+      <div class="num" aria-hidden="true">04<svg viewBox="0 0 176 106" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 13h26v27H5zm0 49h26v27H5zM10 19h16m-16 6h12m-12 6h9M10 69h16m-16 6h12m-12 6h9M31 26C72 26 44 52 80 52M31 75C72 75 44 52 80 52M108 52H137M132 47l5 5-5 5M145 33h26v31h-14l-9 10V64h-3Z"/><circle cx="93" cy="52" r="14" stroke-width="2.5" stroke="var(--fire)"/><circle cx="93" cy="52" r="4" fill="var(--fire)" stroke="none"/></svg></div>
       <div>
         <h3>EnduranceRAG</h3>
         <p class="mono org">Personal project · in development</p>
@@ -265,28 +133,28 @@ footer .mono{color:color-mix(in srgb,var(--bg) 55%,transparent)}
       </dl>
     </article>
 
-    <div class="more rv">
-      <span class="mono">Tools built for real use</span>
+    <div class="more">
+      <span class="mono">Other tools</span>
       <ul>
-        <li><b>AvvisiDocenti</b><span>Telegram bot that reads the school's circulars and sends teachers a short summary. Colleagues use it through a channel.</span><span class="mono">In use</span></li>
-        <li><b>Rullo</b><span>Web app for indoor cycling training. It imports the coach's workouts and controls the trainer over Bluetooth. Used by a triathlete.</span><a class="mono" href="https://github.com/pier-car/rullo" target="_blank" rel="noopener">Code ↗</a></li>
-        <li><b>Math and art</b><span>Interactive page for the art high school's open day, with tessellations, symmetry, perspective and spirograph, shown on the classroom whiteboard (in Italian).</span><a class="mono" href="https://pier-car.github.io/matematica-arte" target="_blank" rel="noopener">Open ↗</a></li>
+        <li data-project="avvisi-docenti"><b>AvvisiDocenti</b><span>Telegram bot that reads the school's circulars and sends teachers a short summary. Colleagues use it through a channel.</span><span class="mono">In use</span></li>
+        <li data-project="rullo"><b>Rullo</b><span>Web app for indoor cycling training. It imports the coach's workouts and controls the trainer over Bluetooth. Used by a triathlete.</span><a class="mono" href="https://github.com/pier-car/rullo" target="_blank" rel="noopener">Code ↗</a></li>
+        <li data-project="matematica-arte"><b>Math and art</b><span>Interactive page for the art high school's open day, with tessellations, symmetry, perspective and spirograph, shown on the classroom whiteboard (in Italian).</span><a class="mono" href="https://pier-car.github.io/matematica-arte" target="_blank" rel="noopener">Open ↗</a></li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="s" id="percorso">
+<section class="s" data-section="career" id="percorso">
   <div class="wrap">
-    <div class="s-head rv"><h2>Background</h2><span class="mono">Studies and work</span></div>
-    <ul class="rows rv">
+    <div class="s-head"><h2>Background</h2><span class="mono">Studies and work</span></div>
+    <ul class="rows">
       <li><span class="when">From Oct 2026</span><b>Math and physics teacher</b><p>Liceo Artistico F. Figari, Sassari. Five classes, from the first to the final year.</p></li>
       <li><span class="when">Internship · 6 months</span><b>R&amp;D Systems &amp; Software Engineer</b><p>Pirelli, compound lab in Settimo Torinese. Process optimization and digitalization, computer vision, data and dashboards.</p></li>
       <li><span class="when">2024</span><b>MSc in Complex Systems Physics</b><p>Politecnico di Torino. Erasmus at the Universidad de Zaragoza (deep learning, intelligent systems, quantum field theory). In the lab I fabricated nanowires and used AFM in a cleanroom.</p></li>
       <li><span class="when">Bachelor's</span><b>BSc in Engineering Physics</b><p>Politecnico di Torino.</p></li>
     </ul>
 
-    <div class="skills rv">
+    <div class="skills">
       <div>
         <span class="mono">Main tools</span>
         <div class="chips"><span>Python</span><span>OpenCV</span><span>SQL</span><span>Time series</span><span>Kalman filters</span><span>Sub-pixel measurement</span></div>
@@ -303,16 +171,16 @@ footer .mono{color:color-mix(in srgb,var(--bg) 55%,transparent)}
   </div>
 </section>
 
-<section class="s" id="contatti">
+<section class="s" data-section="contact" id="contatti">
   <div class="wrap">
     <span class="mono">Contact</span>
     <h2 style="margin-top:.8rem">Let's talk<em>.</em></h2>
-    <p class="t">I am looking for a role in data analysis, data science or algorithm optimization, where the problem first has to be understood and then solved, and where I can learn new tools and industries. If you have measurements, images or time series to interpret, get in touch.</p>
+    <p class="t">I’m looking for roles in data analysis, data science, computer vision or algorithm optimisation. If you have a project or a role in mind, reach me on LinkedIn.</p>
     <div class="links">
-      <a id="mailLink" href="#" hidden>Email me ↗</a>
-      <a href="https://www.linkedin.com/in/pierpaolo-careddu" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="https://github.com/pier-car" target="_blank" rel="noopener">GitHub ↗</a>
-      <a id="cvLink" href="cv-en.pdf" hidden>Download my CV ↓</a>
+      <a id="mailLink" data-action="email" href="#" hidden>Email me ↗</a>
+      <a data-action="linkedin" href="https://www.linkedin.com/in/pierpaolo-careddu" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a data-action="github" href="https://github.com/pier-car" target="_blank" rel="noopener">GitHub ↗</a>
+      <a id="cvLink" data-action="cv" href="cv-en.pdf" hidden>Download my CV ↓</a>
     </div>
   </div>
 </section>
@@ -323,59 +191,35 @@ footer .mono{color:color-mix(in srgb,var(--bg) 55%,transparent)}
   <div class="wrap">
     <span class="mono">Pierpaolo Careddu · Sassari · Torino</span>
     <span class="mono">2026</span>
+    <small data-analytics-note hidden>Cookie-free, aggregate statistics on traffic sources, active time, projects and clicks. <a href="https://www.goatcounter.com/help/privacy" rel="noreferrer">GoatCounter privacy policy</a></small>
   </div>
 </footer>
 
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
-  document.documentElement.classList.add('js');
+
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---- contatti: la mail compare solo se la scrivi qui ---- */
   const EMAIL = '';
   if (EMAIL) { const a = $('#mailLink'); a.href = 'mailto:' + EMAIL; a.hidden = false; }
   /* il bottone del CV compare solo se nella cartella c'è cv.pdf */
-  fetch('cv-en.pdf', { method: 'HEAD' }).then(r => { if (r.ok) $('#cvLink').hidden = false; }).catch(() => {});
-
-  /* ---- comparsa allo scroll ---- */
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .12 });
-  document.querySelectorAll('.rv').forEach(el => io.observe(el));
-
-  /* ---- la linea sotto il nome: segnale rumoroso e stima ---- */
-  (() => {
-    const n = 70, W = 600, pts = [];
-    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    for (let i = 0; i < n; i++) {
-      const x = i / (n - 1);
-      const base = 22 + 9 * Math.sin(x * 9) * (1 - x * .35) - x * 6;
-      pts.push(base + (rnd() - .5) * 15);
-    }
-    const sm = pts.map((_, i) => {
-      let s = 0, c = 0;
-      for (let k = -5; k <= 5; k++) { const j = i + k; if (j >= 0 && j < n) { const w = 6 - Math.abs(k); s += pts[j] * w; c += w; } }
-      return s / c;
-    });
-    const d = a => a.map((y, i) => (i ? 'L' : 'M') + (i / (n - 1) * W).toFixed(1) + ' ' + y.toFixed(1)).join('');
-    $('#rawPath').setAttribute('d', d(pts));
-    $('#estPath').setAttribute('d', d(sm));
-  })();
+  if (location.protocol !== 'file:') fetch('cv-en.pdf', { method: 'HEAD' }).then(r => { if (r.ok) $('#cvLink').hidden = false; }).catch(() => {});
 
   /* ---- banco di prova: filtro di Kalman a velocità costante, un filtro per asse ---- */
   (() => {
     const cv = $('#scope'), ctx = cv.getContext('2d'), screen = $('#screen');
     const noiseEl = $('#noise'), noiseVal = $('#noiseVal'), outM = $('#errM'), outE = $('#errE');
-    const Q = 0.4;                         /* rumore di processo (px^2 per frame) */
+    const Q = 0.025;                         /* rumore di processo (px^2 per frame) */
     let W = 0, H = 0, sigma = +noiseEl.value;
     let truth, target, fx, fy, meas, est, sm, se, tAuto = 0, lastPtr = -1e9, col;
 
     const randn = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2831853 * v); };
     const newF = p => ({ p, v: 0, a: 1e3, b: 0, c: 1e3 });
     function colors() {
-      const s = getComputedStyle(document.documentElement);
-      col = { ink: s.getPropertyValue('--ink').trim() || '#14171c', acc: s.getPropertyValue('--acc').trim() || '#e5421b' };
+      
+      col = {ink:'#c4ebff',acc:'#ff7946'};
     }
     function reset() {
       const cx = W / 2, cy = H / 2;
@@ -389,7 +233,7 @@ footer .mono{color:color-mix(in srgb,var(--bg) 55%,transparent)}
       W = r.width; H = r.height;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      reset(); if (reduce) prerun();
+      reset(); prerun(); readout();
       draw();
     }
     function kf(f, z, R) {
@@ -401,36 +245,36 @@ footer .mono{color:color-mix(in srgb,var(--bg) 55%,transparent)}
     }
     function step() {
       if (performance.now() - lastPtr > 2500) {         /* nessuno tocca: va da solo */
-        tAuto += 0.012;
+        tAuto += 0.011;
         target.x = W / 2 + W * .36 * Math.sin(tAuto);
-        target.y = H / 2 + H * .30 * Math.sin(1.6 * tAuto + 1);
+        target.y = H / 2 + H * .305 * Math.sin(2 * tAuto + .38);
       }
       truth.x += (target.x - truth.x) * .14; truth.y += (target.y - truth.y) * .14;
       const zx = truth.x + randn() * sigma, zy = truth.y + randn() * sigma, R = sigma * sigma;
       kf(fx, zx, R); kf(fy, zy, R);
       sm = sm * .985 + ((zx - truth.x) ** 2 + (zy - truth.y) ** 2) * .015;
       se = se * .985 + ((fx.p - truth.x) ** 2 + (fy.p - truth.y) ** 2) * .015;
-      meas.push({ x: zx, y: zy }); if (meas.length > 48) meas.shift();
-      est.push({ x: fx.p, y: fy.p }); if (est.length > 110) est.shift();
+      meas.push({ x: zx, y: zy }); if (meas.length > 175) meas.shift();
+      est.push({ x: fx.p, y: fy.p }); if (est.length > 560) est.shift();
     }
-    function prerun() { lastPtr = -1e9; for (let i = 0; i < 260; i++) step(); }
+    function prerun() { lastPtr = -1e9; for (let i = 0; i < 570; i++) step(); }
     function draw() {
       if (!W) return;
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = col.ink;
       for (let i = 0; i < meas.length; i++) {
-        ctx.globalAlpha = .12 + .6 * i / meas.length;
-        ctx.beginPath(); ctx.arc(meas[i].x, meas[i].y, 2.2, 0, 6.2832); ctx.fill();
+        ctx.globalAlpha = .18 + .69 * i / meas.length;
+        ctx.beginPath(); ctx.arc(meas[i].x, meas[i].y, 1.8, 0, 6.2832); ctx.fill();
       }
       ctx.strokeStyle = col.acc; ctx.lineWidth = 3; ctx.lineCap = 'round';
       for (let i = 1; i < est.length; i++) {
-        ctx.globalAlpha = Math.pow(i / est.length, 1.4);
+        ctx.globalAlpha = 0.23 + 0.77 * i / est.length;
         ctx.beginPath(); ctx.moveTo(est[i - 1].x, est[i - 1].y); ctx.lineTo(est[i].x, est[i].y); ctx.stroke();
       }
       if (est.length) {
         const e = est[est.length - 1];
         ctx.globalAlpha = 1; ctx.fillStyle = col.acc;
-        ctx.beginPath(); ctx.arc(e.x, e.y, 5.5, 0, 6.2832); ctx.fill();
+        ctx.beginPath(); ctx.arc(e.x, e.y, 6, 0, 6.2832); ctx.fill();
         ctx.strokeStyle = col.ink; ctx.lineWidth = 1; ctx.globalAlpha = .55;
         ctx.beginPath(); ctx.arc(truth.x, truth.y, 10, 0, 6.2832); ctx.stroke();
       }
@@ -440,6 +284,14 @@ footer .mono{color:color-mix(in srgb,var(--bg) 55%,transparent)}
 
     /* ciclo a 60 passi al secondo, anche su schermi più veloci */
     let running = false, last = 0, acc = 0, vis = true, tRead = 0;
+    let paused = reduce, raf = 0;
+    const pause = $('#pause');
+    function updatePause() {
+      pause.textContent = paused ? "Play" : "Pause";
+      pause.setAttribute("aria-pressed",String(paused));
+    }
+    pause.addEventListener("click", () => { paused = !paused; updatePause(); if(paused) stop(); else start(); });
+    updatePause();
     function frame(t) {
       if (!running) return;
       if (!last) last = t;
@@ -447,24 +299,24 @@ footer .mono{color:color-mix(in srgb,var(--bg) 55%,transparent)}
       while (acc >= 16.667) { step(); acc -= 16.667; }
       draw();
       if (t - tRead > 250) { readout(); tRead = t; }
-      requestAnimationFrame(frame);
+      raf = requestAnimationFrame(frame);
     }
-    function start() { if (running || reduce || !vis || document.hidden) return; running = true; last = 0; acc = 0; requestAnimationFrame(frame); }
-    function stop() { running = false; }
+    function start() { if (running || paused || !vis || document.hidden) return; running = true; last = 0; acc = 0; raf = requestAnimationFrame(frame); }
+    function stop() { running = false; cancelAnimationFrame(raf); }
 
     cv.addEventListener('pointermove', e => {
       const r = cv.getBoundingClientRect();
       target.x = e.clientX - r.left; target.y = e.clientY - r.top; lastPtr = performance.now();
-      if (reduce) { for (let i = 0; i < 4; i++) step(); draw(); readout(); }
+      if (paused && e.buttons) { for (let i = 0; i < 4; i++) step(); draw(); readout(); }
     });
     noiseEl.addEventListener('input', () => {
       sigma = +noiseEl.value; noiseVal.textContent = sigma + ' px';
-      if (reduce) { prerun(); draw(); readout(); }
+      if (paused) { prerun(); draw(); readout(); }
     });
     new ResizeObserver(resize).observe(screen);
     new IntersectionObserver(es => { vis = es[0].isIntersecting; vis ? start() : stop(); }).observe(screen);
     document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { colors(); draw(); });
+
 
     colors(); resize(); readout(); start();
   })();
